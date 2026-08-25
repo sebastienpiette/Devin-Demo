@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 Base = declarative_base()
 
@@ -22,8 +22,8 @@ class Event(BaseModel):
     book: str
     author: str
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "message": "Success",
                 "status": "200 OK",
@@ -32,3 +32,4 @@ class Event(BaseModel):
                 "author": "George Orwell",
             }
         }
+    )

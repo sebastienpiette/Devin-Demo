@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 from sqlalchemy import create_engine
 from sqlalchemy.orm import scoped_session, sessionmaker
 
+
 def wait_for_db(db_url, max_retries=10, wait_time=1):
     logging.basicConfig(level=logging.INFO)
     logger = logging.getLogger(__name__)
@@ -18,7 +19,7 @@ def wait_for_db(db_url, max_retries=10, wait_time=1):
     port = result.port
     retries = 0
 
-    logger.info(f"Trying to connect to {host}:{port} as {user}...")
+    logger.info(f"Trying to connect to the database at {host}:{port}...")
 
     while retries < max_retries:
         try:
@@ -28,15 +29,15 @@ def wait_for_db(db_url, max_retries=10, wait_time=1):
             conn.close()
             logger.info("Connection successful!")
             return
-        except Exception as e:
-            logger.warning(f"Postgres is not ready yet. Waiting... {str(e)}")
+        except Exception:
+            logger.warning("Postgres is not ready yet. Waiting...")
             time.sleep(wait_time)
             retries += 1
 
     logger.error("Max retries reached. Unable to connect to the database.")
 
+
 DATABASE_URL = os.getenv("DOCKER_DATABASE_URL")
-print("Database URL:", DATABASE_URL)
 
 wait_for_db(DATABASE_URL)
 
